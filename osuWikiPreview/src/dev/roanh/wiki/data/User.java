@@ -19,9 +19,10 @@
  */
 package dev.roanh.wiki.data;
 
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.OptionalLong;
+import java.util.Optional;
+
+import dev.roanh.infinity.db.concurrent.QueryResult;
 
 /**
  * User account record.
@@ -31,18 +32,18 @@ import java.util.OptionalLong;
  * @param discordId If known the Discord ID of the user.
  * @param groups The osu! user groups for the user.
  */
-public record User(int osuId, String osuName, OptionalLong discordId, GroupSet groups){
+public record User(int osuId, String osuName, Optional<Long> discordId, GroupSet groups){
 
 	/**
 	 * Constructs a new user from the given result set.
 	 * @param rs The result set to read from.
 	 * @throws SQLException when an SQL exception occurs.
 	 */
-	public User(ResultSet rs) throws SQLException{
+	public User(QueryResult rs) throws SQLException{
 		this(
 			rs.getInt("osu"),
 			rs.getString("username"),
-			readLong(rs, "discord"),
+			rs.getOptionalLong("discord"),
 			new GroupSet(rs.getInt("groups"))
 		);
 	}
@@ -53,17 +54,5 @@ public record User(int osuId, String osuName, OptionalLong discordId, GroupSet g
 	 */
 	public boolean hasDiscord(){
 		return discordId.isPresent();
-	}
-	
-	/**
-	 * Parses the given long column into an optional.
-	 * @param rs The result set to read from.
-	 * @param col The column to read.
-	 * @return The long value if present, else an empty optional.
-	 * @throws SQLException When an SQL exception occurs.
-	 */
-	private static OptionalLong readLong(ResultSet rs, String col) throws SQLException{
-		long value = rs.getLong(col);
-		return rs.wasNull() ? OptionalLong.empty() : OptionalLong.of(value);
 	}
 }

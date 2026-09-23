@@ -67,7 +67,7 @@ public class AccessManager{
 		for(int id : instance.getAccessList().getUsers()){
 			User user = MainDatabase.getUserByOsuId(id);
 			if(user != null && user.hasDiscord()){
-				addRoleToUsers(List.of(user.discordId().getAsLong()));
+				addRoleToUsers(List.of(user.discordId().get()));
 			}
 		}
 
@@ -103,7 +103,7 @@ public class AccessManager{
 		checkPrivate();
 		
 		if(instance.getAccessList().contains(user) && user.hasDiscord()){
-			addRoleToUsers(List.of(user.discordId().getAsLong()));
+			addRoleToUsers(List.of(user.discordId().get()));
 		}
 	}
 	
@@ -121,7 +121,7 @@ public class AccessManager{
 		
 		User user = MainDatabase.getUserByOsuId(osuId);
 		if(user != null && user.hasDiscord()){
-			addRoleToUsers(List.of(user.discordId().getAsLong()));
+			addRoleToUsers(List.of(user.discordId().get()));
 		}
 	}
 	
@@ -140,7 +140,7 @@ public class AccessManager{
 		
 		User user = MainDatabase.getUserByOsuId(osuId);
 		if(user != null && user.hasDiscord() && !acl.contains(user)){
-			removeRoleFromUsers(List.of(user.discordId().getAsLong()));
+			removeRoleFromUsers(List.of(user.discordId().get()));
 		}
 	}
 	
@@ -157,7 +157,7 @@ public class AccessManager{
 		MainDatabase.saveInstance(instance);
 		
 		addRoleToUsers(MainDatabase.getUsersWithGroup(group.asGroupSet()).stream().filter(User::hasDiscord).map(user->{
-			return user.discordId().getAsLong();
+			return user.discordId().get();
 		}).toList());
 	}
 	
@@ -175,7 +175,7 @@ public class AccessManager{
 		MainDatabase.saveInstance(instance);
 		
 		removeRoleFromUsers(MainDatabase.getUsersWithGroup(group.asGroupSet()).stream().filter(User::hasDiscord).filter(user->!acl.contains(user)).map(user->{
-			return user.discordId().getAsLong();
+			return user.discordId().get();
 		}).toList());
 	}
 	

@@ -19,12 +19,12 @@
  */
 package dev.roanh.wiki.data;
 
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
 
+import dev.roanh.infinity.db.concurrent.QueryResult;
 import dev.roanh.wiki.OsuWeb;
 import dev.roanh.wiki.github.obj.GitHubPullRequest;
 
@@ -70,7 +70,7 @@ public class WebState{
 	 * @param rs The result set to read from.
 	 * @throws SQLException When an SQL exception occurs.
 	 */
-	public WebState(ResultSet rs) throws SQLException{
+	public WebState(QueryResult rs) throws SQLException{
 		long prId = rs.getLong("pr_id");
 		pr = prId == -1L ? null : new PullRequest(prId, rs.getInt("pr_num"));
 		namespace = rs.getString("namespace");
@@ -78,7 +78,7 @@ public class WebState{
 		ref = rs.getString("ref");
 		redate = rs.getBoolean("redate");
 		master = rs.getBoolean("master");
-		available = Instant.ofEpochSecond(rs.getLong("available"));
+		available = rs.getInstantSec("available");
 	}
 	
 	/**

@@ -33,9 +33,9 @@ public class AccessList{
 	/**
 	 * Default set of users with initial access to all private mode instances.
 	 * <p>
-	 * In order: Roan, peppy, Hivie, Walavouchey, TicClick
+	 * In order: Roan, peppy, Hivie, Walavouchey, TicClick, RandomeLoL
 	 */
-	private static final Set<Integer> DEFAULT_USERS = Set.of(8214639, 2, 14102976, 5773079, 672931);
+	private static final Set<Integer> DEFAULT_USERS = Set.of(8214639, 2, 14102976, 5773079, 672931, 7080063);
 	/**
 	 * Set of osu! account IDs of users with access.
 	 */

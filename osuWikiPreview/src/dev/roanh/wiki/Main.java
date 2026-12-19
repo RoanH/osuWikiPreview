@@ -27,6 +27,7 @@ import java.util.concurrent.TimeUnit;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 
 import dev.roanh.infinity.db.concurrent.DBException;
+import dev.roanh.isla.DebugMode;
 import dev.roanh.isla.DiscordBot;
 import dev.roanh.isla.command.CommandScope;
 import dev.roanh.isla.permission.CommandPermission;
@@ -75,7 +76,7 @@ public class Main{
 	/**
 	 * Discord bot instance.
 	 */
-	public static final DiscordBot client = new DiscordBot("/help", "!w", true, 569, 8999, CommandScope.GUILD);
+	public static final DiscordBot client = new DiscordBot("/help", "!w", 569, 8999, CommandScope.GUILD, DebugMode.OFF);
 	/**
 	 * General application configuration.
 	 */
